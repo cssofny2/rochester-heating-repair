@@ -1,0 +1,125 @@
+{
+ "published": [
+  {
+   "date": "2026-12-30",
+   "slug": "no-heat-checklist",
+   "title": "No heat in Rochester? Check these 7 things before you call",
+   "url": "https://rochesterheatingrepair.com/resources/no-heat-checklist/"
+  },
+  {
+   "date": "2026-12-30",
+   "slug": "furnace-noises-explained",
+   "title": "Furnace noises explained: which sounds mean call now",
+   "url": "https://rochesterheatingrepair.com/resources/furnace-noises-explained/"
+  },
+  {
+   "date": "2026-12-30",
+   "slug": "repair-or-replace-furnace",
+   "title": "Repair or replace? How Rochester homeowners decide on a furnace",
+   "url": "https://rochesterheatingrepair.com/resources/repair-or-replace-furnace/"
+  }
+ ],
+ "queue": [
+  {
+   "slug": "furnace-blowing-cold-air",
+   "title": "Why is my furnace blowing cold air? The checks that find it",
+   "angle": "Primary keyword: why is my furnace blowing cold air. The #1 symptom question. Walk the causes in homeowner-checkable order: thermostat fan set to ON, clogged filter, pilot/ignition failure, overheating limit switch, duct problems. Which causes are settings vs. which need a technician. Link to /furnace-repair/ and the no-heat checklist."
+  },
+  {
+   "angle": "SAFETY post. CO alarm placement and testing, symptoms, the leave-and-call-911 rule, why a cracked heat exchanger matters, annual tune-up as prevention. Link to /no-heat-emergency/ and /maintenance/.",
+   "slug": "carbon-monoxide-furnace-safety",
+   "title": "Carbon monoxide and your furnace: what every Rochester home needs in place"
+  },
+  {
+   "angle": "Furnace starts then stops after a few minutes: oversized unit, clogged filter, overheating/limit switch, thermostat placement, flame sensor. Which causes a homeowner can check vs. which need a technician. Link to /furnace-repair/.",
+   "slug": "furnace-short-cycling",
+   "title": "Why does my furnace keep turning off? Short cycling, explained"
+  },
+  {
+   "slug": "furnace-repair-cost-guide",
+   "title": "What does furnace repair actually cost — and what makes one quote higher than another?",
+   "angle": "Primary keyword: how much does furnace repair cost. Follow the cost-explainer format from the keyword brief section 3.3: NO dollar figures and no reproduced price ranges. Explain what a repair price is made of (the failed part, diagnostic-first quoting, standard vs. after-hours labor, why two quotes for the same repair differ) and how to evaluate a quote (written, itemized, approved before work, when a second opinion makes sense). Link to /furnace-repair/."
+  },
+  {
+   "angle": "What to do hour-by-hour when heat is out in deep cold: dripping faucets, opening cabinet doors, shutting off water if a pipe bursts, where pipes freeze first, safe space-heater use. Link to /no-heat-emergency/.",
+   "slug": "frozen-pipes-no-heat",
+   "title": "Frozen pipes and no heat: protecting a Rochester house in a deep freeze"
+  },
+  {
+   "angle": "Filter basics: where it is, how to read the size, what MERV means in plain terms, change intervals for homes with pets/allergies, the no-heat link to clogged filters. Link to /maintenance/ and the no-heat checklist.",
+   "slug": "furnace-filter-guide",
+   "title": "Furnace filter 101: sizes, ratings, and how often Rochester homes really need a change"
+  },
+  {
+   "slug": "new-furnace-cost-rochester",
+   "title": "What a new furnace costs in Rochester, NY — the factors behind the quote",
+   "angle": "Primary keyword: furnace replacement cost rochester ny. Cost-explainer format (brief section 3.3): NO dollar figures. Cover the factors that move a replacement quote: efficiency tier (AFUE), size/load calculation, venting and chimney liner, ductwork, fuel conversion, permits and rebate paperwork. Point readers to /furnace-replacement/ for the assessment path."
+  },
+  {
+   "angle": "Dead batteries, wrong mode, bad placement (drafts, sunlight, near a lamp), loose wiring symptoms, programmable schedule mistakes. The cheapest no-heat fix there is. Link to the no-heat checklist.",
+   "slug": "thermostat-problems",
+   "title": "Thermostat problems that look like furnace problems"
+  },
+  {
+   "slug": "boiler-vs-furnace",
+   "title": "Boiler or furnace? How Rochester's older homes heat — and what each needs",
+   "angle": "Primary keyword: furnace vs boiler. Educational comparison for Rochester's split housing stock: how forced-air furnaces and hot-water/steam boilers each heat, how to tell which system a house has, and what maintenance each needs. EDUCATIONAL ONLY: do not claim the partner performs boiler work; the call path stays the standard one and boiler households are told to ask when they call whether their system is covered. Link to /furnace-repair/ and /maintenance/."
+  },
+  {
+   "slug": "furnace-error-codes",
+   "title": "The blinking light on your furnace: reading error codes before you call",
+   "angle": "Primary keyword: furnace error codes blinking light. How furnace control boards report faults with LED flash patterns, how to count and record the pattern safely (no panel removal beyond the sight glass), why the pattern matters to the technician, and which codes mean stop and call. Link to /furnace-repair/ and the no-heat checklist."
+  },
+  {
+   "angle": "Finding the model/serial plate, what the label tells you, typical 15-20 year lifespan, planning a replacement in mild weather instead of a January emergency. Link to /resources/repair-or-replace-furnace/ and /furnace-replacement/.",
+   "slug": "how-old-is-my-furnace",
+   "title": "How old is too old? Reading your furnace's label and planning ahead"
+  },
+  {
+   "angle": "Seasonal: test-run the heat before you need it, filter, vents, thermostat batteries, CO alarm test, clear the area around the furnace, book the tune-up early. Link to /maintenance/. Seasonal: if this topic is reached well before late summer, hold it and publish the next topic instead; it should land in late August/September.",
+   "slug": "fall-furnace-checklist",
+   "title": "Before the first cold snap: a fall furnace checklist for Rochester homes"
+  },
+  {
+   "slug": "heat-pump-vs-furnace-rochester",
+   "title": "Heat pump or furnace for a Rochester winter? An honest comparison",
+   "angle": "Primary keyword: heat pump vs furnace rochester. Educational comparison: how cold-climate heat pumps perform at Rochester temperatures, backup heat and dual-fuel setups explained honestly, where a furnace still wins, and the incentive landscape in general terms (programs exist and change; no amounts, no figures). EDUCATIONAL ONLY: do not claim the partner installs or services heat pumps. Link to /furnace-replacement/."
+  },
+  {
+   "slug": "furnace-smells",
+   "title": "What that furnace smell is: burning dust, electrical, gas — and which one means leave",
+   "angle": "Primary keyword: furnace smells like burning. SAFETY post: first-run-of-season burning dust (normal, brief) vs. electrical/plastic smells (shut down and call) vs. gas/rotten-egg smell (leave the house, then call 911 or RG&E's gas emergency line 1-800-743-1702 from outside). The leave-and-call guidance is mandatory. Link to /no-heat-emergency/ and /furnace-repair/."
+  },
+  {
+   "angle": "What a maintenance visit typically covers: inspection, cleaning, filter, safety checks, combustion check, what the technician reports back. Performed by the partner. Link to /maintenance/.",
+   "slug": "what-happens-during-a-tune-up",
+   "title": "What happens during a furnace tune-up, step by step"
+  },
+  {
+   "slug": "heating-rebates-rochester",
+   "title": "Heating rebates and incentives Rochester homeowners should check (RG&E, NYSERDA, NYS Clean Heat)",
+   "angle": "Primary keyword: furnace rebates rochester ny / heat pump rebates ny. MUST be re-verified against the live RG&E, NYSERDA, and NYS Clean Heat program pages at publish time and date-stamped in the post. As of late Dec 2026, RG&E lists no gas-furnace rebate and the incentive money is in heat pumps — publish only what the programs say that week. NO dollar figures or rebate amounts (site rule); describe what each program covers and where to check eligibility. Link to /furnace-replacement/."
+  },
+  {
+   "angle": "Closed/blocked vents, duct leaks and disconnections, balancing dampers, returns, when it is a duct problem vs a furnace problem. Link to /furnace-repair/.",
+   "slug": "one-room-always-cold",
+   "title": "Why is one room always cold? Airflow, ducts, and balancing"
+  },
+  {
+   "angle": "Filter, duct leaks, thermostat habits, insulation and air sealing in plain terms, AFUE explained without sales talk. No savings promises, no dollar figures. Link to /resources/repair-or-replace-furnace/.",
+   "slug": "high-heating-bills",
+   "title": "High heating bills? Where a Rochester home's heat actually goes"
+  },
+  {
+   "angle": "Which furnaces still have pilots, how relighting generally works, thermocouples, and the hard rule: smell gas = do not relight, leave and call. Link to /furnace-repair/.",
+   "slug": "pilot-light-out",
+   "title": "Pilot light out? Older furnaces, standing pilots, and when to relight vs. call"
+  },
+  {
+   "angle": "Whole-home humidifier basics, the pad/filter, water panel changes, settings by outdoor temperature, signs it is not working. Link to /maintenance/.",
+   "slug": "furnace-humidifier-guide",
+   "title": "A humidifier on the furnace: what it does and what to check when the air feels dry"
+  }
+ ],
+ "site": "rochesterheatingrepair.com"
+}

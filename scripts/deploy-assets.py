@@ -52,17 +52,42 @@ deps = call("GET", f"{BASE}/workers/scripts/{SCRIPT}/deployments")
 cur = deps["result"]["deployments"][0]
 print("CURRENT:", cur["id"], [(v["version_id"], v["percentage"]) for v in cur["versions"]])
 
-# 2) Current worker module, reused verbatim
-s = call("GET", f"{BASE}/workers/scripts/{SCRIPT}", ctype=None, raw=True)
-text = s.decode(errors="replace")
-start = text.find("export default")
-end = text.find("\n--", start)
-worker_js = text[start:end].strip().encode()
-assert worker_js.startswith(b"export default"), "could not extract worker.js"
-print("worker.js reused:", len(worker_js), "bytes")
+# 2) Worker module: prefer the repo copy (scripts/worker.js) so code fixes
+# ship with the site; fall back to reusing the currently deployed module.
+wpath = os.path.join(SITE, "scripts", "worker.js")
+if os.path.exists(wpath):
+    worker_js = open(wpath, "rb").read()
+    print("worker.js from repo:", len(worker_js), "bytes")
+else:
+    s = call("GET", f"{BASE}/workers/scripts/{SCRIPT}", ctype=None, raw=True)
+    text = s.decode(errors="replace")
+    start = text.find("export default")
+    end = text.find("\n--", start)
+    worker_js = text[start:end].strip().encode()
+    print("worker.js reused from deployment:", len(worker_js), "bytes")
+assert b"export default" in worker_js, "could not load worker.js"
 
 # 3) Manifest of publishable files
-manifest, files = {}, {}
+# Each file's MIME type travels with its upload part: the Assets service
+# stores it and serves it back. Uploading every part as
+# application/octet-stream is what made browsers download the pages
+# (with nosniff set, they will not sniff past a wrong type).
+MIME = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".xml": "application/xml; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8",
+    ".webp": "image/webp",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".ico": "image/x-icon",
+    ".webmanifest": "application/manifest+json",
+    ".json": "application/json; charset=utf-8",
+}
+manifest, files, mimes = {}, {}, {}
 for dirpath, dirnames, filenames in os.walk(SITE):
     dirnames[:] = [d for d in dirnames if d not in SKIP]
     for fn in filenames:
@@ -74,6 +99,7 @@ for dirpath, dirnames, filenames in os.walk(SITE):
         # Workers Assets manifest hash = first 32 hex chars of the SHA-256 digest
         manifest[rel] = {"hash": hashlib.sha256(data).hexdigest()[:32], "size": len(data)}
         files[rel] = data
+        mimes[rel] = MIME.get(os.path.splitext(fn)[1].lower(), "application/octet-stream")
 print("manifest files:", len(manifest))
 
 # 4) Upload session
@@ -81,11 +107,11 @@ sess = call("POST", f"{BASE}/workers/scripts/{SCRIPT}/assets-upload-session", {"
 res = sess["result"]
 jwt = res["jwt"]
 buckets = res.get("buckets") or []
-by_hash = {manifest[p]["hash"]: files[p] for p in manifest}
+by_hash = {manifest[p]["hash"]: (files[p], mimes[p]) for p in manifest}
 need = [h for bucket in buckets for h in bucket]
 print("files to upload:", len(need))
 for bucket in buckets:
-    parts = [(h, None, base64.b64encode(by_hash[h]), "application/octet-stream") for h in bucket]
+    parts = [(h, None, base64.b64encode(by_hash[h][0]), by_hash[h][1]) for h in bucket]
     body, ctype = multipart(parts)
     up = call("POST", f"{BASE}/workers/assets/upload?base64=true", body, ctype, token=jwt)
     # Intermediate buckets return an empty result; only the final bucket
