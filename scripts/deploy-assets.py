@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Deploy rochester-heating-repair via the Cloudflare Workers Assets API.
+
+Run inside mantis-vm:  source ~/.config/cloudflare/env && python3 scripts/deploy-assets.py
+Replicates the existing Worker exactly (same worker.js module, compatibility date,
+observability, assets config) and publishes a new version at 100%.
+Prints the previous version id first so a rollback deploy is one call away.
+"""
+import base64, hashlib, json, os, sys, urllib.request, uuid
+
+ACCT = os.environ["CLOUDFLARE_ACCOUNT_ID"]
+TOK = os.environ["CLOUDFLARE_API_TOKEN"]
+SCRIPT = "rochester-heating-repair"
+BASE = f"https://api.cloudflare.com/client/v4/accounts/{ACCT}"
+SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKIP = {".git", ".github", "README.md", "AGENTS.md", "wrangler.jsonc",
+        ".assetsignore", ".gitignore", "node_modules", ".wrangler", "docs", "scripts"}
+
+def call(method, url, data=None, ctype="application/json", token=None, raw=False):
+    headers = {"Authorization": f"Bearer {token or TOK}"}
+    body = data
+    if data is not None and ctype == "application/json" and not isinstance(data, (bytes,)):
+        body = json.dumps(data).encode()
+        headers["Content-Type"] = "application/json"
+    elif ctype:
+        headers["Content-Type"] = ctype
+    req = urllib.request.Request(url, data=body, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            b = r.read()
+            return b if raw else json.loads(b)
+    except urllib.error.HTTPError as e:
+        print("API ERROR", method, url, e.code, e.read().decode(errors="replace")[:1200])
+        raise
+
+def multipart(parts):
+    """parts: list of (name, filename_or_None, content_bytes, content_type)"""
+    boundary = "----deploy" + uuid.uuid4().hex
+    out = []
+    for name, filename, content, ctype in parts:
+        disp = f'Content-Disposition: form-data; name="{name}"'
+        if filename:
+            disp += f'; filename="{filename}"'
+        out.append(f"--{boundary}\r\n{disp}\r\nContent-Type: {ctype}\r\n\r\n".encode())
+        out.append(content if isinstance(content, bytes) else content.encode())
+        out.append(b"\r\n")
+    out.append(f"--{boundary}--\r\n".encode())
+    return b"".join(out), f"multipart/form-data; boundary={boundary}"
+
+# 1) Current deployment (for rollback reference)
+deps = call("GET", f"{BASE}/workers/scripts/{SCRIPT}/deployments")
+cur = deps["result"]["deployments"][0]
+print("CURRENT:", cur["id"], [(v["version_id"], v["percentage"]) for v in cur["versions"]])
+
+# 2) Current worker module, reused verbatim
+s = call("GET", f"{BASE}/workers/scripts/{SCRIPT}", ctype=None, raw=True)
+text = s.decode(errors="replace")
+start = text.find("export default")
+end = text.find("\n--", start)
+worker_js = text[start:end].strip().encode()
+assert worker_js.startswith(b"export default"), "could not extract worker.js"
+print("worker.js reused:", len(worker_js), "bytes")
+
+# 3) Manifest of publishable files
+manifest, files = {}, {}
+for dirpath, dirnames, filenames in os.walk(SITE):
+    dirnames[:] = [d for d in dirnames if d not in SKIP]
+    for fn in filenames:
+        if fn in SKIP:
+            continue
+        full = os.path.join(dirpath, fn)
+        rel = "/" + os.path.relpath(full, SITE).replace(os.sep, "/")
+        data = open(full, "rb").read()
+        # Workers Assets manifest hash = first 32 hex chars of the SHA-256 digest
+        manifest[rel] = {"hash": hashlib.sha256(data).hexdigest()[:32], "size": len(data)}
+        files[rel] = data
+print("manifest files:", len(manifest))
+
+# 4) Upload session
+sess = call("POST", f"{BASE}/workers/scripts/{SCRIPT}/assets-upload-session", {"manifest": manifest})
+res = sess["result"]
+jwt = res["jwt"]
+buckets = res.get("buckets") or []
+by_hash = {manifest[p]["hash"]: files[p] for p in manifest}
+need = [h for bucket in buckets for h in bucket]
+print("files to upload:", len(need))
+for bucket in buckets:
+    parts = [(h, None, base64.b64encode(by_hash[h]), "application/octet-stream") for h in bucket]
+    body, ctype = multipart(parts)
+    up = call("POST", f"{BASE}/workers/assets/upload?base64=true", body, ctype, token=jwt)
+    # Intermediate buckets return an empty result; only the final bucket
+    # response carries the completion JWT.
+    if up["result"].get("jwt"):
+        jwt = up["result"]["jwt"]
+    print("bucket uploaded:", len(bucket), "files")
+
+# 5) New version with the same script + assets config
+metadata = {
+    "main_module": "worker.js",
+    "compatibility_date": "2026-10-19",
+    "observability": {"enabled": True},
+    # The versions endpoint does NOT auto-create the ASSETS binding from the
+    # assets key — without this explicit binding, env.ASSETS is undefined and
+    # the worker throws (error 1101) on any path the assets layer misses.
+    "bindings": [{"name": "ASSETS", "type": "assets"}],
+    "assets": {"jwt": jwt, "config": {"html_handling": "auto-trailing-slash",
+                                      "not_found_handling": "404-page"}},
+}
+body, ctype = multipart([
+    ("metadata", None, json.dumps(metadata), "application/json"),
+    ("worker.js", "worker.js", worker_js, "application/javascript+module"),
+])
+ver = call("POST", f"{BASE}/workers/scripts/{SCRIPT}/versions", body, ctype)
+vid = ver["result"]["id"]
+print("NEW VERSION:", vid)
+
+# 6) Deploy at 100%
+dep = call("POST", f"{BASE}/workers/scripts/{SCRIPT}/deployments?force=true",
+           {"strategy": "percentage", "versions": [{"version_id": vid, "percentage": 100}],
+            "annotations": {"workers/triggered_by": "deployment"}})
+print("DEPLOYED:", dep["result"]["id"], "-> version", vid)

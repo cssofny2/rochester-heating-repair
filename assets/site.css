@@ -156,6 +156,29 @@ form.lead button:hover{background:var(--accent2)}
   .callbar{display:block}
   .site-footer{padding-bottom:110px}
 }
+/* Resources / articles */
+.article-meta{color:var(--muted);font-size:14.5px;margin:0 0 6px}
+.article-meta a{font-weight:700;text-decoration:none}
+.prose h2{margin-top:38px}
+.prose h3{margin-top:26px}
+.prose ol{color:#d7dae0;padding-left:22px}
+.prose ol li{margin-bottom:12px}
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.post-card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+.alt .post-card{background:var(--bg)}
+.post-card .kicker{color:var(--accent);font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.post-card h3{margin:0 0 8px}
+.post-card h3 a{color:var(--text);text-decoration:none}
+.post-card h3 a:hover{color:var(--accent2)}
+.post-card p{color:var(--muted);margin:0 0 14px;font-size:15.5px}
+.post-card a.more{font-weight:700;text-decoration:none;margin-top:auto}
+.faq details{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer;font-size:17px}
+.faq details p{color:#d7dae0;margin:10px 0 0}
+.related{border-top:1px solid var(--line);margin-top:44px;padding-top:28px}
+.related h2{font-size:24px}
+@media(max-width:900px){.post-grid{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
