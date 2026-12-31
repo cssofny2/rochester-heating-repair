@@ -290,7 +290,7 @@ table.spec td{color:#d7dae0}
 .nav-drop a:hover{background:var(--panel);color:var(--accent2)}
 .nav-drop a[aria-current="page"]{color:var(--accent2);font-weight:700}
 .foot-grid{grid-template-columns:1fr 2.2fr}
-.foot-sitemap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.foot-sitemap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 @media(min-width:1181px){
   .header-bar{flex-direction:row;align-items:center}
   .main-nav{overflow:visible;padding-bottom:0}
@@ -353,3 +353,24 @@ table.spec td{color:#d7dae0}
   .callbar a{font-size:20px;padding:15px}
 }
 /* ===== end phone-v3 ===== */
+
+/* ===== brand hub: logo wall, hub cards, brand pages (Dec 30, 2026) ===== */
+.brand-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:22px 0 6px}
+.brand-tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;
+  display:flex;align-items:center;justify-content:center;min-height:92px;min-width:0;overflow:hidden;
+  transition:transform .15s ease,box-shadow .15s ease}
+.brand-tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.brand-tile img{width:100%;height:58px;object-fit:contain;display:block}
+.brand-tile .wm,.brand-card-logo .wm,.brand-logo-panel .wm{font-weight:800;color:#004b8d;letter-spacing:.01em}
+.brand-tile .wm{font-size:24px}
+.brand-card-logo{background:#fff;border-radius:10px;min-height:100px;display:flex;align-items:center;
+  justify-content:center;padding:16px;margin-bottom:14px}
+.brand-card-logo{overflow:hidden;min-width:0}
+.brand-card-logo img{width:100%;height:58px;object-fit:contain;display:block}
+.brand-card-logo .wm{font-size:23px}
+.brand-logo-panel{background:#fff;border-radius:16px;padding:20px 26px;display:inline-flex;
+  align-items:center;justify-content:center;margin:2px 0 18px;max-width:100%}
+.brand-logo-panel img{max-width:250px;max-height:80px;width:auto;height:auto;display:block}
+.brand-logo-panel .wm{font-size:32px}
+@media(max-width:900px){.brand-wall{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.brand-wall{grid-template-columns:repeat(2,1fr)}}
