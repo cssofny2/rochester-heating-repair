@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furnace Troubleshooting Tool — Diagnose Your Furnace Problem in Rochester, NY | Rochester Heating Repair</title>
+<meta name="description" content="Free furnace troubleshooting tool for Rochester, NY homeowners: answer a few questions, get the most likely causes, safe DIY checks, and a service summary to send. Gas smell? Stop and call RG&E 1-800-743-1702.">
+<link rel="canonical" href="https://rochesterheatingrepair.com/troubleshooter/">
+<link rel="icon" href="/favicon-v2.ico" sizes="any">
+<link rel="icon" type="image/webp" href="/assets/logo-icon-v2.webp">
+<link rel="apple-touch-icon" href="/apple-touch-icon-v2.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rochester Heating Repair">
+<meta property="og:title" content="Furnace Troubleshooting Tool — Diagnose Your Furnace Problem in Rochester, NY | Rochester Heating Repair">
+<meta property="og:description" content="Free furnace troubleshooting tool for Rochester, NY homeowners: answer a few questions, get the most likely causes, safe DIY checks, and a service summary to send. Gas smell? Stop and call RG&E 1-800-743-1702.">
+<meta property="og:url" content="https://rochesterheatingrepair.com/troubleshooter/">
+<meta property="og:image" content="https://rochesterheatingrepair.com/assets/furnace-service-technician-rochester-ny.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rochesterheatingrepair.com/assets/furnace-service-technician-rochester-ny.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ImageObject", "contentUrl": "https://rochesterheatingrepair.com/assets/furnace-service-technician-rochester-ny.jpg", "url": "https://rochesterheatingrepair.com/assets/furnace-service-technician-rochester-ny.jpg", "width": 1792, "height": 1024, "caption": "Heating technician servicing a gas furnace in a Rochester, NY home basement", "description": "The troubleshooter walks you through the same first questions a technician would ask.", "representativeOfPage": true, "creditText": "Rochester Heating Repair", "copyrightNotice": "\u00a9 2026 Rochester Heating Repair"}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href="/" aria-label="Rochester Heating Repair — home">
+      <img src="/assets/logo-icon-v2.webp" alt="" width="46" height="46">
+      <span class="brand-name">Rochester <span>Heating</span> Repair</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="/">Home</a><a href="/furnace-repair/">Furnace Repair</a><a href="/no-heat-emergency/">No-Heat Emergency</a><a href="/furnace-replacement/">Replacement</a><a href="/maintenance/">Maintenance</a><a href="/resources/">Resources</a><a href="/troubleshooter/" aria-current="page">Troubleshooter</a><a href="/about/">How It Works</a><a href="/contact/">Contact</a>
+      <a class="call-btn" href="tel:+15858880014">&#128222; (585) 888-0014</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page-hero"><div class="wrap">
+  <h1>Furnace Troubleshooter — Figure Out What Your Furnace Is Doing</h1>
+  <p class="lede">Answer a few questions and get the most likely causes, the checks that are safe to do yourself,
+  and a ready-made summary for the technician. Two minutes, no tools required to start.</p>
+  <p class="lede" style="font-size:16px"><strong>Smell gas right now?</strong> Skip the tool: leave the house and call
+  RG&amp;E at <strong>1-800-743-1702</strong> or 911 from outside. Then call us at
+  <a href="tel:+15858880014">(585) 888-0014</a>.</p>
+</div></div>
+
+<section class="block" style="padding-top:24px"><div class="wrap prose" style="max-width:56rem">
+
+  <details class="intake" open>
+    <summary style="font-weight:700;font-size:19px;cursor:pointer">Step 1 (optional): What you already know</summary>
+    <p style="color:var(--muted)">Every field is optional — fill in as much or as little as you can, skip the rest.
+    Whatever you enter is compiled into your service summary at the end. Nothing is sent anywhere until you choose
+    to call or send it yourself.</p>
+    <form class="lead" id="intakeForm" style="max-width:100%">
+      <div class="form-grid">
+        <label>Your name <input type="text" id="i-name" autocomplete="name" placeholder="Optional"></label>
+        <label>Your phone <input type="tel" id="i-phone" autocomplete="tel" placeholder="Optional"></label>
+        <label>Address or neighborhood <input type="text" id="i-addr" placeholder="Street and town, or just the town"></label>
+        <label>Furnace brand
+          <select id="i-brand">
+            <option value="">Not sure</option><option>Carrier</option><option>Trane</option><option>Lennox</option>
+            <option>Bryant</option><option>Rheem</option><option>Goodman</option><option>Amana</option><option>York</option>
+            <option>American Standard</option><option>Daikin</option><option>Payne</option><option>Heil</option>
+            <option>Ruud</option><option>Coleman</option><option>Armstrong Air</option><option>Other</option>
+          </select></label>
+        <label>Model / serial number <input type="text" id="i-model" placeholder="On the rating plate — optional"></label>
+        <label>Fuel type
+          <select id="i-fuel"><option value="">Not sure</option><option>Natural gas</option><option>Oil</option>
+          <option>Propane</option><option>Electric</option></select></label>
+        <label>Approximate age
+          <select id="i-age"><option value="">Not sure</option><option>Under 5 years</option><option>5–10 years</option>
+          <option>10–15 years</option><option>15–20 years</option><option>Over 20 years</option></select></label>
+        <label>Filter last changed
+          <select id="i-filter"><option value="">Not sure</option><option>Within the last month</option>
+          <option>1–3 months ago</option><option>3–6 months ago</option><option>Over 6 months ago</option>
+          <option>Never, that I know of</option></select></label>
+        <label>Thermostat type
+          <select id="i-tstat"><option value="">Not sure</option><option>Smart (Wi-Fi)</option>
+          <option>Programmable</option><option>Manual dial / basic</option></select></label>
+        <label>Error code or blinking-light pattern <input type="text" id="i-error" placeholder="e.g. 3 red blinks — optional"></label>
+        <label>How long has this been happening?
+          <select id="i-duration"><option value="">Not sure</option><option>Just started today</option>
+          <option>A few days</option><option>A week or more</option><option>Off and on all season</option></select></label>
+      </div>
+      <label>Anything already tried <textarea id="i-tried" rows="3" placeholder="New filter, reset the breaker, changed thermostat batteries…"></textarea></label>
+    </form>
+  </details>
+
+  <h2 style="margin-top:38px">Step 2 (optional): Add photos</h2>
+  <p>The furnace itself, the rating plate (model and serial), the thermostat, an error light — anything relevant.
+  Photos help the technician arrive with the right parts.</p>
+  <div class="callout"><p><strong>Where the rating plate usually is:</strong> inside the upper cabinet door or on a
+  side panel of the furnace — it lists the brand, model, and serial number.</p>
+  <p><strong>Safety first:</strong> switch the furnace power OFF at the wall switch before opening any panel, and
+  never touch gas lines, valves, or wiring to get a photo. If a panel does not open easily, skip it — a photo is
+  never worth a shock or a gas leak.</p></div>
+  <label class="photo-add">Add photos
+    <input type="file" id="photoInput" accept="image/*,.heic,.heif" multiple>
+  </label>
+  <div id="photoPreviews" class="photo-previews" aria-live="polite"></div>
+  <p style="color:var(--muted);font-size:14.5px">Our team reviews every photo you send. Your photos are used only
+  for your service request — never shared, never uploaded anywhere else. Photos are downsized in your browser;
+  when you send your summary by email, attach the same photos in your email app so the team can see them.</p>
+
+  <h2 style="margin-top:38px">Step 3: What is the furnace doing?</h2>
+  <div id="wizard">
+    <div id="wiz-main">
+      <p style="color:var(--muted)">Pick the closest match. Answer honestly — &ldquo;not sure&rdquo; is always a fine answer.</p>
+      <div class="wiz-grid" id="symptomGrid"></div>
+      <button type="button" class="wiz-btn danger" id="gasBtn">I smell gas or rotten eggs</button>
+    </div>
+    <div id="wiz-flow" hidden>
+      <p class="wiz-progress" id="wizProgress"></p>
+      <h3 id="wizQuestion" style="font-size:22px"></h3>
+      <div class="wiz-grid" id="wizOptions"></div>
+      <button type="button" class="btn-ghost" id="wizBack" style="margin-top:14px">&larr; Back</button>
+      <button type="button" class="btn-ghost" id="wizRestart" style="margin-top:14px">Start over</button>
+    </div>
+    <div id="wiz-safety" hidden>
+      <div class="callout safety">
+        <p style="font-size:20px"><strong>Stop. This is a safety situation, not a repair.</strong></p>
+        <p>1. <strong>Leave the house now</strong> — everyone, including pets. Do not flip switches, light anything,
+        or open the garage door; a spark is the risk.</p>
+        <p>2. From outside or a neighbor's home, call <strong>911</strong> or RG&amp;E's gas emergency line:
+        <strong><a href="tel:+18007431702">1-800-743-1702</a></strong>.</p>
+        <p>3. Do not go back in until the utility or fire department says it is safe.</p>
+        <p>4. Once you are safe, call us at <a href="tel:+15858880014"><strong>(585) 888-0014</strong></a> and we will
+        connect you with our heating partner for what comes next.</p>
+      </div>
+      <button type="button" class="btn-ghost" id="safetyBack">I am safe / it was a false alarm — back to the tool</button>
+    </div>
+    <div id="wiz-result" hidden></div>
+  </div>
+
+  <div id="summaryPanel" hidden>
+    <h2 style="margin-top:40px">Your service summary</h2>
+    <p style="color:var(--muted)">This is everything you entered and answered, formatted for the company.
+    <strong>It only goes to the company when you call or hit send</strong> — nothing has been sent yet.</p>
+    <pre id="summaryText" class="summary-box"></pre>
+    <div class="hero-ctas" style="margin-top:16px">
+      <a class="btn" href="tel:+15858880014">&#128222; Call (585) 888-0014</a>
+      <button type="button" class="btn-ghost" id="copyBtn">Copy summary</button>
+      <button type="button" class="btn-ghost" id="emailBtn">Send summary by email</button>
+    </div>
+    <p id="copyNote" style="color:var(--muted);font-size:14.5px" aria-live="polite"></p>
+    <p style="color:var(--muted);font-size:14.5px">Sending opens your email app with the summary addressed to
+    contact@rochesterheatingrepair.com — the same route as our contact form. If you added photos above, attach
+    them in the email so the team can review them. Rochester Heating Repair is a referral service: your request
+    goes to our local heating partner, who does the work under its own name.</p>
+  </div>
+
+</div></section>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var state = { symptom:null, symptomLabel:"", answers:[], result:null, photos:[] };
+
+/* ---------- Result library ---------- */
+var R = {
+ noheat_dead: { causes:[["Most likely","No power reaching the furnace — a tripped breaker, the furnace wall switch off, or a thermostat problem (dead batteries or wrong mode)"],
+   ["Possible","A safety lockout: the furnace tried to start, failed, and shut itself down to protect itself"],
+   ["Less likely","A failed control board or blower motor"]],
+  checks:["Thermostat: HEAT mode, temperature raised above room temperature, fresh batteries if it uses them",
+   "Breaker panel: find the furnace breaker; if tripped, flip fully off then on — if it trips again immediately, STOP and call",
+   "Furnace wall switch (looks like a light switch, often a red plate): make sure it is ON",
+   "Front panel door seated exactly — many furnaces will not run with the door safety switch open",
+   "STOP and call if: you smell gas, see scorch marks, or the breaker keeps tripping"],
+  urgency:"Emergency if the house is losing heat in freezing weather — otherwise same-day",
+  tech:"Tell the technician: no heat and nothing happens at all — no sounds, no blower. Mention what the thermostat shows and whether the breaker or switch was the problem."},
+ noheat_tries: { causes:[["Most likely","Ignition failure — a worn hot-surface igniter or a dirty flame sensor, the two most common no-heat faults there are"],
+   ["Possible","A clogged filter overheated the furnace and a safety (high-limit) switch locked it out"],
+   ["Less likely","Gas supply or gas valve problem, or a failing control board"]],
+  checks:["Replace the filter if it is gray or matted, then try one restart",
+   "Check the thermostat is calling for heat (HEAT, set above room temperature)",
+   "Look through the sight glass for an error code or blinking pattern and write it down for the technician",
+   "STOP: do not keep resetting the furnace over and over — repeated failed starts are hard on it, and if you smell gas at any point, leave and call RG&E (1-800-743-1702)"],
+  urgency:"Emergency in freezing weather — otherwise same-day",
+  tech:"Tell the technician: the furnace tries to start but never produces heat. Share any blinking-light error code and how many times it retries."},
+ weak_filter: { causes:[["Most likely","A clogged air filter strangling airflow — the furnace cannot move enough air to heat the house evenly"],
+   ["Possible","Blocked or closed registers and returns, especially in the cold rooms"],
+   ["Less likely","A weakening blower motor or ductwork problems (leaks, crushed runs)"]],
+  checks:["Pull the filter and hold it to a light — if light barely passes, replace it today",
+   "Walk the house: every supply register open, every return uncovered by furniture or rugs",
+   "FAN setting on AUTO (ON can make air feel cool between cycles)",
+   "STOP and call if: airflow stays weak with a clean filter — the cause is inside the system"],
+  urgency:"Schedule soon — weak airflow left alone becomes a no-heat call",
+  tech:"Tell the technician: heat is uneven or weak, when the filter was last changed, and which rooms run cold."},
+ weak_system: { causes:[["Most likely","The furnace is losing capacity — dirty blower, worn motor, or a system at the age where output fades"],
+   ["Possible","Duct leakage or imbalance sending heat where nobody lives"],
+   ["Less likely","The furnace is undersized for the house or an addition"]],
+  checks:["Fresh filter first — rule out the cheap cause before anything else",
+   "Note which rooms are cold and whether it is worse on windy or very cold days",
+   "Check that the thermostat is not next to a heat source or in a draft, which skews its reading",
+   "STOP: do not open the blower compartment to inspect the motor — that is a pro task"],
+  urgency:"Schedule soon",
+  tech:"Tell the technician: the house cannot reach or hold temperature, which rooms are worst, and the furnace's age if you know it."},
+ short_filter: { causes:[["Most likely","Overheating from restricted airflow — a clogged filter is the classic cause: the furnace hits its temperature limit and shuts down, cools, and repeats"],
+   ["Possible","A dirty flame sensor ending each cycle early"],
+   ["Less likely","An oversized furnace heating a small zone too fast, or a failing limit switch"]],
+  checks:["Replace the filter and watch one full cycle — this fixes a large share of short cycling",
+   "Make sure returns are not blocked and most registers are open",
+   "Note the cycle length (minutes on, minutes off) for the technician",
+   "STOP and call if: cycling continues with a clean filter, or cycles are under 3 minutes — short cycling wears parts out fast"],
+  urgency:"Same-day to schedule soon — do not let it run like this for weeks",
+  tech:"Tell the technician: the furnace short-cycles, roughly how long each cycle runs, and whether a fresh filter changed anything."},
+ short_sensor: { causes:[["Most likely","A dirty or failing flame sensor — the furnace lights, cannot prove the flame, and shuts down within seconds"],
+   ["Possible","Igniter weakening — lights sometimes, fails other times"],
+   ["Less likely","Control board or gas valve problem"]],
+  checks:["Write down any error code or blinking pattern from the sight glass",
+   "A fresh filter is still worth ruling out",
+   "STOP: do not clean sensors or igniters yourself — they are fragile, inside the burner area, and a cracked igniter turns a small repair into a bigger one. This is a pro fix, and usually a quick one"],
+  urgency:"Same-day",
+  tech:"Tell the technician: the furnace lights then shuts off within seconds/minutes, plus any error code you saw."},
+ noise_bang: { causes:[["Most likely","Delayed ignition — gas builds up a moment too long before lighting, and the small boom is it catching. This one matters"],
+   ["Possible","Ductwork expanding and popping as it heats (a single softer pop at startup and shutdown)"],
+   ["Less likely","A burner or heat-exchanger problem"]],
+  checks:["If the bang is loud, happens at ignition, or the furnace shakes: switch the furnace OFF at the wall switch and call — delayed ignition can damage the heat exchanger",
+   "Note whether it happens on every start or only cold starts",
+   "STOP: never keep resetting a furnace that booms — leave this one to a technician entirely"],
+  urgency:"Emergency if loud or repeated — switch it off and call",
+  tech:"Tell the technician: there is a bang/boom when the furnace lights, how loud, and whether you have switched it off."},
+ noise_squeal: { causes:[["Most likely","Blower motor bearings wearing out, or (on older furnaces) a loose or worn belt"],
+   ["Possible","An inducer fan bearing starting to fail"],
+   ["Less likely","Something caught in the blower wheel"]],
+  checks:["Note when it happens: only at startup, the whole cycle, or as the blower slows down",
+   "A fresh filter reduces strain on a struggling blower — worth doing, not a cure",
+   "STOP: do not oil or open the blower — modern motors are sealed, and the compartment holds live wiring"],
+  urgency:"Schedule soon — a squealing motor is usually announcing its retirement",
+  tech:"Tell the technician: there is a squealing/screeching noise, when in the cycle it happens, and how long it has been going on."},
+ noise_rattle: { causes:[["Most likely","A loose access panel, duct joint, or something that has fallen against the ductwork"],
+   ["Possible","The blower wheel slightly out of balance"],
+   ["Less likely","A cracked or failing component vibrating under load"]],
+  checks:["Press a hand gently against the front panels while it runs — if the rattle stops, it is a loose panel (tighten the screws with the power off)",
+   "Check for items stored against ducts that can buzz",
+   "STOP and call if: the rattle comes with a burning smell, shaking, or gets suddenly worse"],
+  urgency:"Monitor if it is a loose panel you fixed — otherwise schedule soon",
+  tech:"Tell the technician: there is a rattling noise, where it seems to come from, and whether pressing the panel changes it."},
+ noise_hum: { causes:[["Most likely","A motor struggling to start — a failing capacitor is the usual suspect when a blower or inducer hums but does not spin up"],
+   ["Possible","A seized motor bearing"],
+   ["Less likely","A control board or transformer problem"]],
+  checks:["If the blower hums but no air moves, switch the furnace off — a stalled motor overheats",
+   "Check the breaker has not tripped",
+   "STOP: capacitors hold a charge even with power off — never reach into the cabinet to spin a blower by hand"],
+  urgency:"Same-day",
+  tech:"Tell the technician: the furnace hums but the blower does not start, and whether any air moves at all."},
+ coldair_fan: { causes:[["Most likely","The thermostat FAN is set to ON — the blower runs nonstop, including between heating cycles, so the air feels cold even though the furnace heats normally"],
+   ["Possible","Long duct runs cooling the air before it reaches far rooms"],
+   ["Less likely","The furnace is heating but undersized for the cold snap"]],
+  checks:["Set FAN to AUTO and give it a full heating cycle — this is the fix most of the time",
+   "Feel the air right at the register closest to the furnace during a cycle: it should be clearly warm",
+   "STOP and call if: air stays cold on AUTO through a whole cycle — then the burners are not firing (see the ignition result)"],
+  urgency:"Monitor after the fan-setting fix — schedule if it persists",
+  tech:"Tell the technician: the blower runs but air is cool, and whether FAN was set to ON or AUTO."},
+ coldair_ignition: { causes:[["Most likely","The burners are not firing while the blower runs — ignition failure (igniter or flame sensor) with the blower still cycling air"],
+   ["Possible","A thermostat or control problem calling for fan without heat"],
+   ["Less likely","Gas supply interrupted (check whether other gas appliances work)"]],
+  checks:["Confirm the thermostat is on HEAT with the set point above room temperature",
+   "Check other gas appliances — if the stove and water heater are also out, the supply is the problem and the utility is the call",
+   "Write down any error code or blinking pattern",
+   "STOP: do not open the burner compartment or touch the gas valve — and if you smell gas, leave and call RG&E (1-800-743-1702)"],
+  urgency:"Emergency in freezing weather — otherwise same-day",
+  tech:"Tell the technician: the blower runs, the air is cold, the burners never fire, and any error code you can see."},
+ tstat_blank: { causes:[["Most likely","Dead thermostat batteries or a tripped breaker — the two causes behind most blank screens"],
+   ["Possible","A condensate safety (float) switch has cut power to stop a water overflow near the furnace"],
+   ["Less likely","A failed thermostat or a blown low-voltage fuse on the control board"]],
+  checks:["Replace the thermostat batteries — even if it is also wired for power",
+   "Check the furnace breaker in the panel",
+   "If your system has a condensate pump or drain pan, look for standing water near the furnace (look only — do not move wiring)",
+   "STOP and call if: the screen stays blank after batteries and breaker — the fault is in the system"],
+  urgency:"Same-day if there is no heat with it",
+  tech:"Tell the technician: the thermostat screen is blank, and what you already tried (batteries, breaker)."},
+ tstat_mismatch: { causes:[["Most likely","The thermostat's reading does not match the house — placement near a draft, a heat source, or an exterior wall skews it"],
+   ["Possible","The furnace cannot keep up (filter, airflow, or capacity — see the weak-heat results)"],
+   ["Less likely","A failing thermostat sensor"]],
+  checks:["Put a regular thermometer next to the thermostat for an hour and compare readings",
+   "Confirm the program schedule is not holding a setback you forgot about",
+   "Fresh filter if it has been a while",
+   "STOP: do not recalibrate or rewire a thermostat unless the manual for your exact model walks you through it — miswired thermostats can blow the control board's fuse"],
+  urgency:"Schedule soon — monitor if the gap is small and steady",
+  tech:"Tell the technician: the set temperature and the actual temperature disagree, and by roughly how much."},
+ pilot_out: { causes:[["Most likely","The pilot went out — a draft, a dirty pilot orifice, or a thermocouple that has worn out and can no longer hold the gas valve open"],
+   ["Possible","The thermocouple is failing intermittently"],
+   ["Less likely","A gas valve or supply problem"]],
+  checks:["Follow the relight instructions printed on the furnace door exactly — they are written for your model",
+   "If the pilot lights but will not stay lit after holding the knob the full time in the instructions, STOP: that is a thermocouple or valve problem, and it is a pro repair",
+   "If you smell gas at any point, do not relight anything: leave and call RG&E (1-800-743-1702)"],
+  urgency:"Same-day",
+  tech:"Tell the technician: the pilot is out, whether it relights, and whether it stays lit."},
+ ignition_click: { causes:[["Most likely","The igniter has failed — clicking with no ignition is the classic sign of a cracked hot-surface igniter"],
+   ["Possible","A dirty flame sensor stopping the sequence right after light-off"],
+   ["Less likely","Control board or gas valve fault"]],
+  checks:["Count the retry pattern and note any blinking error code — both pinpoint the fault for the technician",
+   "Check the filter; a locked-out furnace sometimes just needs airflow restored and one reset",
+   "STOP: do not keep cycling the thermostat to force retries, and never bypass a safety switch to make it run"],
+  urgency:"Emergency in freezing weather — otherwise same-day",
+  tech:"Tell the technician: the furnace clicks and tries but never lights, how many retries it makes, and any error code."},
+ bills_airflow: { causes:[["Most likely","The system is working harder than it should: a clogged filter and restricted airflow are the most common bill-raising causes there are"],
+   ["Possible","Duct leakage heating the basement, attic, or crawlspace instead of the rooms"],
+   ["Less likely","An aging furnace losing efficiency, or a thermostat schedule heating an empty house"]],
+  checks:["Replace the filter and note the date — then compare the next bill honestly",
+   "Program setbacks for sleep and work hours if the thermostat allows it",
+   "Feel for strong warm air blowing in the basement near ducts — that is heat you paid for, escaping",
+   "STOP: do not seal or modify ductwork inside walls yourself — but do book the annual tune-up; a dirty burner wastes fuel on every cycle"],
+  urgency:"Schedule soon — this is a tune-up conversation, not an emergency",
+  tech:"Tell the technician: bills are up (and by roughly how much, if you know), airflow feels weak, and when the filter and last tune-up were."},
+ smell_burning: { causes:[["Most likely","Dust burning off the heat exchanger at the first run of the season — a faint dusty smell for the first cycle or two is normal"],
+   ["Possible","Something stored too close to the furnace, or a filter overdue for changing"],
+   ["Less likely","An electrical problem — a motor or wiring overheating, which is not a wait-and-see smell"]],
+  checks:["First run of the season and the smell fades within a cycle or two? That is the normal dust burn-off",
+   "Smell is sharp, electrical, or getting stronger? Switch the furnace OFF at the wall switch and call — do not keep running it to see",
+   "Check nothing is stored against the cabinet",
+   "STOP: any visible smoke, scorch marks, or a tripped breaker with the smell means off and call — and if you ever smell gas (rotten eggs) instead, leave the house and call RG&E (1-800-743-1702)"],
+  urgency:"Emergency if electrical/smoke — monitor only for first-run dust smell that fades",
+  tech:"Tell the technician: there is a burning smell, what kind (dusty vs electrical), when it happens, and whether you have switched the furnace off."}
+};
+
+/* ---------- Flow definition ---------- */
+var FLOWS = {
+ noheat:{ label:"No heat at all", steps:[
+   {q:"When the thermostat calls for heat, does anything happen — any sound, click, or air movement?",
+    opts:[["Nothing at all — completely silent","noheat_dead"],["It tries — clicks, hums, or starts, then stops","noheat_tries"],["Not sure","noheat_tries"]]} ]},
+ weakheat:{ label:"Heat, but not enough / uneven rooms", steps:[
+   {q:"When did you last change the furnace filter?",
+    opts:[["Within the last month","weak_system"],["1–3 months ago","weak_filter"],["Longer than that / never / not sure","weak_filter"]]} ]},
+ shortcycle:{ label:"Furnace turns on and off (short cycling)", steps:[
+   {q:"How long does it run before it shuts off?",
+    opts:[["A few seconds to a minute — it lights, then dies","short_sensor"],["Several minutes, then off, then on again","short_filter"],["Not sure","short_filter"]]} ]},
+ noises:{ label:"Strange noises", steps:[
+   {q:"Which sound is closest?",
+    opts:[["Banging or booming","noise_bang"],["Squealing or screeching","noise_squeal"],["Rattling or vibrating","noise_rattle"],["Humming, but nothing spins up","noise_hum"]]} ]},
+ coldair:{ label:"Blower runs but the air is cold", steps:[
+   {q:"What is the thermostat's FAN setting?",
+    opts:[["ON","coldair_fan"],["AUTO","coldair_ignition"],["Not sure","coldair_fan"]]} ]},
+ tstat:{ label:"Thermostat problems", steps:[
+   {q:"What is the thermostat doing?",
+    opts:[["Screen is blank","tstat_blank"],["House never matches the temperature I set","tstat_mismatch"],["It will not respond / buttons do nothing","tstat_blank"]]} ]},
+ pilot:{ label:"Pilot light / ignition failures", steps:[
+   {q:"What kind of ignition does your furnace have — and what is it doing?",
+    opts:[["A standing pilot light, and it is out","pilot_out"],["Electronic ignition — it clicks but never lights","ignition_click"],["Not sure which kind","ignition_click"]]} ]},
+ bills:{ label:"High bills / weak airflow", steps:[
+   {q:"Which is worse right now?",
+    opts:[["The bills — the house heats, but it costs too much","bills_airflow"],["The airflow — vents barely blow","weak_filter"],["Both","bills_airflow"]]} ]},
+ burning:{ label:"Burning smell (not gas)", steps:[
+   {q:"When does the burning smell happen?",
+    opts:[["Only the first run of the season, then it fades","smell_burning"],["Every cycle / it is getting stronger","smell_burning"],["Not sure","smell_burning"]]} ]}
+};
+
+/* ---------- Wizard engine ---------- */
+var grid = $("symptomGrid");
+Object.keys(FLOWS).forEach(function(key){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "wiz-btn"; b.textContent = FLOWS[key].label;
+  b.addEventListener("click", function(){ startFlow(key); });
+  grid.appendChild(b);
+});
+$("gasBtn").addEventListener("click", showSafety);
+$("safetyBack").addEventListener("click", function(){
+  $("wiz-safety").hidden = true; $("wiz-main").hidden = false; window.scrollTo({top:0,behavior:"smooth"});
+});
+function showSafety(){
+  $("wiz-main").hidden = true; $("wiz-flow").hidden = true; $("wiz-result").hidden = true;
+  $("wiz-safety").hidden = false; window.scrollTo({top:0,behavior:"smooth"});
+}
+var flowKey = null, stepIdx = 0, history = [];
+function startFlow(key){
+  flowKey = key; stepIdx = 0; history = [];
+  state.symptom = key; state.symptomLabel = FLOWS[key].label; state.answers = [];
+  $("wiz-main").hidden = true; $("wiz-result").hidden = true; $("wiz-safety").hidden = true;
+  $("wiz-flow").hidden = false; renderStep();
+}
+function renderStep(){
+  var step = FLOWS[flowKey].steps[stepIdx];
+  $("wizProgress").textContent = "Symptom: " + FLOWS[flowKey].label + " — question " + (stepIdx+1) + " of " + FLOWS[flowKey].steps.length;
+  $("wizQuestion").textContent = step.q;
+  var box = $("wizOptions"); box.innerHTML = "";
+  step.opts.forEach(function(o){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "wiz-btn"; b.textContent = o[0];
+    b.addEventListener("click", function(){ answer(o[0], o[1]); });
+    box.appendChild(b);
+  });
+}
+function answer(label, next){
+  history.push({step: stepIdx});
+  state.answers.push({q: FLOWS[flowKey].steps[stepIdx].q, a: label});
+  if (typeof next === "string" && R[next]) { showResult(next); return; }
+  stepIdx++; renderStep();
+}
+$("wizBack").addEventListener("click", function(){
+  if (!history.length) { $("wiz-flow").hidden = true; $("wiz-main").hidden = false; return; }
+  var h = history.pop(); state.answers.pop(); stepIdx = h.step; renderStep();
+});
+$("wizRestart").addEventListener("click", function(){
+  $("wiz-flow").hidden = true; $("wiz-result").hidden = true; $("summaryPanel").hidden = true;
+  $("wiz-main").hidden = false; state.result = null; state.answers = [];
+});
+function showResult(key){
+  state.result = R[key];
+  $("wiz-flow").hidden = true;
+  var r = R[key], out = "";
+  out += '<h3 style="font-size:24px;margin-top:6px">What is most likely going on</h3>';
+  out += '<p style="color:var(--muted)">This is an informed shortlist, not a certain diagnosis — a technician confirms the actual fault on the visit.</p>';
+  r.causes.forEach(function(c){ out += '<p><span class="cause-tag">' + c[0] + '</span> ' + c[1] + '</p>'; });
+  out += '<p><span class="cause-tag">Urgency</span> <strong>' + r.urgency + '</strong></p>';
+  out += '<h3 style="margin-top:26px">Safe checks you can do yourself</h3><ul class="checks">';
+  r.checks.forEach(function(c){ out += "<li>" + c + "</li>"; });
+  out += "</ul>";
+  out += '<h3 style="margin-top:26px">What to tell the technician</h3><p>' + r.tech + '</p>';
+  out += '<div class="hero-ctas" style="margin-top:18px"><a class="btn" href="tel:+15858880014">&#128222; Call (585) 888-0014</a></div>';
+  out += '<p style="color:var(--muted);font-size:14.5px;margin-top:14px">Your service summary is compiled below — review it, then call or send it. Nothing has been sent yet.</p>';
+  $("wiz-result").innerHTML = out; $("wiz-result").hidden = false;
+  buildSummary();
+  $("summaryPanel").hidden = false;
+  $("summaryPanel").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ---------- Photos ---------- */
+var photoInput = $("photoInput");
+photoInput.addEventListener("change", function(){
+  Array.prototype.forEach.call(photoInput.files, function(file){
+    if (!/^image\//.test(file.type) && !/\.heic$/i.test(file.name)) { notePhoto(file.name + ": not an image file — skipped."); return; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      var max = 1280, scale = Math.min(1, max / Math.max(img.width, img.height));
+      var c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      var data = c.toDataURL("image/jpeg", 0.82);
+      state.photos.push({name: file.name, data: data});
+      renderPhotos(); URL.revokeObjectURL(url);
+    };
+    img.onerror = function(){ notePhoto(file.name + ": this format (often HEIC) cannot be previewed in this browser — you can still attach the original photo to your email when you send the summary."); };
+    img.src = url;
+  });
+  photoInput.value = "";
+});
+function notePhoto(msg){
+  var d = document.createElement("p"); d.style.color = "var(--muted)"; d.textContent = msg;
+  $("photoPreviews").appendChild(d);
+}
+function renderPhotos(){
+  var box = $("photoPreviews"); box.innerHTML = "";
+  state.photos.forEach(function(p, i){
+    var f = document.createElement("figure"); f.className = "photo-thumb";
+    f.innerHTML = '<img src="' + p.data + '" alt="Your furnace photo ' + (i+1) + ' — preview"><figcaption>Photo ' + (i+1) + ': ' + p.name.replace(/</g,"") + ' — our team reviews every photo</figcaption>';
+    box.appendChild(f);
+  });
+  if (state.result) buildSummary();
+}
+
+/* ---------- Summary ---------- */
+function val(id){ var e = $(id); return e ? e.value.trim() : ""; }
+function buildSummary(){
+  var lines = ["FURNACE SERVICE SUMMARY — Rochester Heating Repair (585) 888-0014)", ""];
+  var info = [["Name","i-name"],["Phone","i-phone"],["Address / neighborhood","i-addr"],["Furnace brand","i-brand"],
+    ["Model / serial","i-model"],["Fuel type","i-fuel"],["Approximate age","i-age"],["Filter last changed","i-filter"],
+    ["Thermostat type","i-tstat"],["Error code / blinking pattern","i-error"],["How long happening","i-duration"],["Already tried","i-tried"]];
+  var any = false;
+  info.forEach(function(pair){ var v = val(pair[1]); if (v) { lines.push(pair[0] + ": " + v); any = true; } });
+  if (!any) lines.push("Customer details: not provided (all optional)");
+  lines.push("");
+  lines.push("Main symptom: " + (state.symptomLabel || "not selected"));
+  state.answers.forEach(function(a){ lines.push("Q: " + a.q); lines.push("A: " + a.a); });
+  if (state.result) {
+    lines.push("");
+    lines.push("Most likely causes (from the troubleshooter — not a confirmed diagnosis):");
+    state.result.causes.forEach(function(c){ lines.push("- " + c[0] + ": " + c[1]); });
+    lines.push("Urgency: " + state.result.urgency);
+    lines.push("What the customer was told to mention: " + state.result.tech);
+  }
+  lines.push("");
+  lines.push("Photos: " + (state.photos.length ? state.photos.length + " photo(s) taken in the tool — customer will attach them to the email; please review" : "none"));
+  lines.push("");
+  lines.push("Note: Rochester Heating Repair is a referral service; this summary was compiled by the customer in the online troubleshooter.");
+  $("summaryText").textContent = lines.join("\n");
+}
+["i-name","i-phone","i-addr","i-brand","i-model","i-fuel","i-age","i-filter","i-tstat","i-error","i-duration","i-tried"]
+ .forEach(function(id){ var e = $(id); if (e) e.addEventListener("change", function(){ if (state.result) buildSummary(); }); });
+$("copyBtn").addEventListener("click", function(){
+  var t = $("summaryText").textContent;
+  function done(){ $("copyNote").textContent = "Summary copied — paste it into a text, email, or notes app."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function(){ fallback(); }); }
+  else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); done(); } catch(e) { $("copyNote").textContent = "Copy did not work in this browser — long-press or select the summary text above to copy it manually."; }
+    document.body.removeChild(ta);
+  }
+});
+$("emailBtn").addEventListener("click", function(){
+  var subject = "Furnace troubleshooter summary — " + (val("i-name") || "Rochester homeowner");
+  window.location.href = "mailto:contact@rochesterheatingrepair.com?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent($("summaryText").textContent);
+});
+})();
+</script>
+
+</main>
+<aside class="sisters" aria-label="More local services">
+  <div class="wrap">
+    <p class="aside-title">Also available from our local service network</p>
+    <p>One Rochester network of home and business services. Each service has its own direct number:</p>
+    <div class="sister-grid"><div class="sister"><span class="s-name">Plumbing</span><a href="tel:+15858880015">(585) 888-0015</a></div><div class="sister"><span class="s-name">Electrical &amp; Generators</span><a href="tel:+15858880016">(585) 888-0016</a></div><div class="sister"><span class="s-name">Roofing</span><a href="tel:+15858880017">(585) 888-0017</a></div><div class="sister"><span class="s-name">Tree &amp; Snow</span><a href="tel:+15858880018">(585) 888-0018</a></div><div class="sister"><span class="s-name">Business IT</span><a href="tel:+15858880022">(585) 888-0022</a></div><div class="sister"><span class="s-name">Phone &amp; Tablet Repair</span><a href="tel:+15858880033">(585) 888-0033</a></div></div>
+  </div>
+</aside>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-title">Rochester Heating Repair</p>
+        <p style="margin:0;max-width:26rem">A Rochester, NY heating referral service. One number connects you
+        with a local heating partner for furnace repair, no-heat emergencies, replacement, and maintenance.</p>
+        <p style="margin:14px 0 0">Call: <a href="tel:+15858880014"><strong>(585) 888-0014</strong></a><br>
+        Email: <a href="mailto:contact@rochesterheatingrepair.com">contact@rochesterheatingrepair.com</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="foot-title">Pages</p>
+        <ul><li><a href="/">Home</a></li><li><a href="/furnace-repair/">Furnace Repair</a></li><li><a href="/no-heat-emergency/">No-Heat Emergency</a></li><li><a href="/furnace-replacement/">Replacement</a></li><li><a href="/maintenance/">Maintenance</a></li><li><a href="/resources/">Resources</a></li><li><a href="/service-area/">Service Area</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/about/">How It Works</a></li><li><a href="/contact/">Contact</a></li></ul>
+      </nav>
+    </div>
+    <div class="fineprint"><p>Rochester Heating Repair is an independent marketing and referral service. We are not a heating
+contractor and we do not perform heating work. When you call the number on this site or send a request, we connect
+you with one independent local heating partner company that serves the Rochester area; all diagnosis, repair,
+installation, pricing, warranties, and guarantees are provided solely by that partner company under its own name
+and terms. Rochester Heating Repair is a brand operated by Computer Service Specialists of New York, LLC.</p></div>
+    <div class="foot-legal">
+      <span>&copy; 2026 Rochester Heating Repair &middot; Rochester, New York</span>
+      <span>Referral service &mdash; not a heating contractor</span>
+    </div>
+  </div>
+</footer>
+<div class="callbar"><a href="tel:+15858880014">&#128222; Tap to Call (585) 888-0014</a></div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;d4cfbcbcaebc4006929a140e47ba0521&quot;}"></script>
+</body>
+</html>
