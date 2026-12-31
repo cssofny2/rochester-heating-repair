@@ -24,3 +24,13 @@ Cloudflare Workers Static Assets from the repo root. No build step. Files not in
   or a partner name. No partner is named until one has signed.
 - Brand email: contact@rochesterheatingrepair.com only.
 - Style: plain, direct, honest copy. No hype, no fake urgency, no stock claims.
+
+## IndexNow (added Dec 31, 2026)
+
+- IndexNow key: `6ed5f44ca4ddb3326124d95330f9d988` — the key file
+  `6ed5f44ca4ddb3326124d95330f9d988.txt` sits at the site root and MUST stay published
+  (its content is the key itself). Do not delete or rename it.
+- After every deploy that changes pages, run `python3 scripts/indexnow.py` from the
+  repo root. It reads all URLs from sitemap.xml and submits them to IndexNow
+  (api.indexnow.org and Bing's endpoint) so Bing/Yandex re-crawl fast. Free, no key
+  beyond the file above. Google does not use IndexNow; GSC sitemap stays the path there.

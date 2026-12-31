@@ -38,3 +38,10 @@ michael@michaelpgoodman.com).
 - `assets/logo.webp` — primary logo (big flame on black, with name)
 - `assets/logo-icon.webp` — flame icon only (header, favicon, profile use)
 - `assets/site.css` — all styles (dark theme, flame-orange accent)
+
+## Deploy checklist
+
+1. Commit and push (deploy remote).
+2. Run the Workers Assets deploy: `source ~/.config/cloudflare/env && python3 scripts/deploy-assets.py`
+3. Run `python3 scripts/indexnow.py` to ping IndexNow with the sitemap URLs.
+4. Spot-check the changed pages live.
