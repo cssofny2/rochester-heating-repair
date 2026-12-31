@@ -18,7 +18,7 @@ The site is **not** a Cloudflare Pages project. It is a Cloudflare **Worker with
 | Held draft | `boiler-repair/index.html` — noindex, not linked, not in sitemap, excluded from publishing by `.assetsignore` and `scripts/deploy-assets.py` |
 | Titles | Trimmed on the troubleshooter, guides, FAQ, service area, brand pages and others |
 | Schema | Product/ItemList JSON-LD removed from brand pages; model lists stay as plain text |
-| Images | Responsive WebP variants (`-640`, `-960`, `-1280`; banner `-768`, `-1280`, `-1600`) with `srcset`/`sizes`; smaller header icon (`logo-icon-v2-96.webp`, 2 KB vs 16 KB), 404 icon (`logo-icon-v2-280.webp`), hero logo (`logo-v2-680.webp`, 30 KB vs 42 KB) |
+| Images | Responsive image variants and smaller logos were prepared, but they are binary files and could not be pushed through the available GitHub connection. They are only in the local branch/bundle `/workspace/rochesterheatingrepair-site/seo-groundwork.bundle` (commit 5a155e0). This branch keeps the original image tags. |
 | Deploy script | `scripts/deploy-assets.py` keeps existing extra bindings (KV, variables, secrets) on deploy and skips `boiler-repair/` |
 
 ## 1. Lead form: `POST /api/lead`
