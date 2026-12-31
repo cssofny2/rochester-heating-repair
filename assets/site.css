@@ -23,13 +23,13 @@ a:hover{color:var(--accent)}
 /* Header */
 .site-header{position:sticky;top:0;z-index:40;background:rgba(11,13,17,.97);
   border-bottom:1px solid var(--line)}
-.header-bar{max-width:72rem;margin:0 auto;padding:10px 24px;display:flex;
+.header-bar{max-width:80rem;margin:0 auto;padding:10px 24px;display:flex;
   align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);flex:none}
 .brand img{height:46px;width:46px;border-radius:10px;display:block}
 .brand .brand-name{font-weight:800;font-size:18px;line-height:1.15;letter-spacing:.2px;white-space:nowrap}
 .brand .brand-name span{color:var(--accent)}
-.main-nav{display:flex;flex-wrap:nowrap;align-items:center;gap:6px 12px}
+.main-nav{display:flex;flex-wrap:nowrap;align-items:center;gap:6px 12px;flex:none}
 .main-nav a:not(.call-btn){color:#cbd5e1;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
 .main-nav a:not(.call-btn):hover,.main-nav a[aria-current="page"]{color:var(--accent2)}
 .call-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);
@@ -135,7 +135,7 @@ form.lead button:hover{background:var(--accent2)}
 .callbar a{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);
   color:var(--accent-ink);font-weight:800;text-decoration:none;padding:13px;border-radius:12px;font-size:17px}
 
-@media(max-width:1240px){
+@media(max-width:1280px){
   .header-bar{flex-direction:column;align-items:stretch;gap:8px}
   .main-nav{overflow-x:auto;padding-bottom:4px}
 }
