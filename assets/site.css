@@ -324,3 +324,32 @@ table.spec td{color:#d7dae0}
   .foot-sitemap{grid-template-columns:repeat(2,1fr)}
 }
 /* ===== end nav-v2 ===== */
+
+/* ===== phone-v3: much larger, clearer phone number (Dec 30, 2026) =====
+   Header call button goes 15px -> 21px bold (header stays one 67px row);
+   .btn CTAs (home hero, troubleshooter summary, page heroes) 18px -> 20px;
+   a header call button shows next to Menu at 681-1180px; at <=680px the
+   number is the first, largest item in the open menu panel, and the sticky
+   mobile call bar (<=640px) grows to 20px. */
+.call-btn{font-size:21px;line-height:1.15;padding:11px 22px;letter-spacing:.01em;
+  box-shadow:0 4px 16px rgba(255,138,60,.35)}
+.btn{font-size:20px;padding:15px 28px}
+.header-call{display:none}
+.big-call{display:inline-block;font-size:clamp(27px,7.5vw,36px);font-weight:800;
+  color:var(--accent2);text-decoration:none;letter-spacing:.01em;line-height:1.2}
+.big-call:hover{color:var(--accent);text-decoration:underline}
+@media(max-width:1180px){
+  .header-call{display:inline-flex;align-items:center;gap:8px;margin-left:auto;
+    background:var(--accent);color:var(--accent-ink);font-weight:800;text-decoration:none;
+    font-size:19px;line-height:1.15;padding:11px 18px;border-radius:10px;white-space:nowrap}
+  .header-call:hover{background:var(--accent2);color:var(--accent-ink)}
+  body.nav-open .main-nav .call-btn{position:static;order:-1;margin:0 0 14px;
+    justify-content:center;padding:15px;font-size:20px}
+}
+@media(max-width:680px){
+  .header-call{display:none}
+}
+@media(max-width:640px){
+  .callbar a{font-size:20px;padding:15px}
+}
+/* ===== end phone-v3 ===== */
