@@ -14,7 +14,10 @@ SCRIPT = "rochester-heating-repair"
 BASE = f"https://api.cloudflare.com/client/v4/accounts/{ACCT}"
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = {".git", ".github", "README.md", "AGENTS.md", "wrangler.jsonc",
-        ".assetsignore", ".gitignore", "node_modules", ".wrangler", "docs", "scripts"}
+        ".assetsignore", ".gitignore", "node_modules", ".wrangler", "docs", "scripts",
+        # Held draft: /boiler-repair/ stays unpublished until Mike confirms the
+        # partner services boilers (also listed in .assetsignore).
+        "boiler-repair"}
 
 def call(method, url, data=None, ctype="application/json", token=None, raw=False):
     headers = {"Authorization": f"Bearer {token or TOK}"}
@@ -120,6 +123,33 @@ for bucket in buckets:
         jwt = up["result"]["jwt"]
     print("bucket uploaded:", len(bucket), "files")
 
+# 4b) Bindings. Start from ASSETS + AI, then carry over any other bindings that
+# are already on the deployed version (for example the LEADS KV namespace and the
+# lead-notification variables/secrets added for POST /api/lead), so a deploy from
+# this script never silently removes them. Optionally add/replace the LEADS KV
+# binding with LEADS_KV_NAMESPACE_ID=<namespace id>. See docs/SEO-GROUNDWORK.md.
+base_bindings = [{"name": "ASSETS", "type": "assets"},
+                 {"name": "AI", "type": "ai"}]
+extra_bindings = []
+try:
+    cur_vid = cur["versions"][0]["version_id"]
+    cur_ver = call("GET", f"{BASE}/workers/scripts/{SCRIPT}/versions/{cur_vid}")
+    for b in (cur_ver["result"].get("resources") or {}).get("bindings") or []:
+        if b.get("name") in ("ASSETS", "AI"):
+            continue
+        if b.get("type") == "secret_text":
+            # Secret values are never returned by the API; inherit them instead.
+            extra_bindings.append({"name": b["name"], "type": "inherit", "version_id": cur_vid})
+        else:
+            extra_bindings.append(b)
+except Exception as e:  # keep deploying, but say so loudly
+    print("WARNING: could not read current bindings; deploying with ASSETS + AI only:", e)
+kv_id = os.environ.get("LEADS_KV_NAMESPACE_ID")
+if kv_id:
+    extra_bindings = [b for b in extra_bindings if b.get("name") != "LEADS"]
+    extra_bindings.append({"name": "LEADS", "type": "kv_namespace", "namespace_id": kv_id})
+print("BINDINGS:", [b["name"] for b in base_bindings + extra_bindings])
+
 # 5) New version with the same script + assets config
 metadata = {
     "main_module": "worker.js",
@@ -129,8 +159,7 @@ metadata = {
     # assets key — without this explicit binding, env.ASSETS is undefined and
     # the worker throws (error 1101) on any path the assets layer misses.
     # The AI binding powers POST /api/identify (troubleshooter photo reading).
-    "bindings": [{"name": "ASSETS", "type": "assets"},
-                 {"name": "AI", "type": "ai"}],
+    "bindings": base_bindings + extra_bindings,
     "assets": {"jwt": jwt, "config": {"html_handling": "auto-trailing-slash",
                                       "not_found_handling": "404-page"}},
 }
