@@ -10,3 +10,7 @@ node_modules
 .wrangler
 docs
 scripts
+
+# Held draft: /boiler-repair/ stays unpublished until Mike confirms the partner services boilers.
+# Remove the next line to publish it (and then link it and add it to sitemap.xml).
+boiler-repair

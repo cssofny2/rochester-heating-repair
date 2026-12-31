@@ -28,7 +28,11 @@ is published.
 - `/furnace-replacement/` — Furnace Replacement
 - `/maintenance/` — Maintenance / Tune-Ups
 - `/about/` — About / How It Works (the disclosure page)
-- `/contact/` — Contact (mailto form → contact@rochesterheatingrepair.com)
+- `/contact/` — Contact (form posts to `/api/lead`; see docs/SEO-GROUNDWORK.md)
+- `/privacy/` — Privacy Policy (draft, needs legal review)
+- `/resources/furnace-repair-cost-rochester/` — Furnace repair cost guide
+- `/service-area/greece-ny/`, `/service-area/irondequoit-ny/`, `/service-area/henrietta-ny/`, `/service-area/webster-ny/` — Town pages
+- `/boiler-repair/` — Draft, held and not published until the partner's boiler service is confirmed
 
 Brand email: contact@rochesterheatingrepair.com (Cloudflare Email Routing →
 michael@michaelpgoodman.com).
@@ -38,3 +42,8 @@ michael@michaelpgoodman.com).
 - `assets/logo.webp` — primary logo (big flame on black, with name)
 - `assets/logo-icon.webp` — flame icon only (header, favicon, profile use)
 - `assets/site.css` — all styles (dark theme, flame-orange accent)
+
+## SEO groundwork (Dec 31, 2026)
+
+Lead form endpoint, GA4 events, redirect fixes, privacy page, cost guide, town pages,
+bindings and deploy steps: see `docs/SEO-GROUNDWORK.md`.
