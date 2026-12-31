@@ -92,7 +92,8 @@
 
   <h2 style="margin-top:38px">Step 2 (optional): Add photos</h2>
   <p>The furnace itself, the rating plate (model and serial), the thermostat, an error light — anything relevant.
-  Photos help the technician arrive with the right parts.</p>
+  Photos help the technician arrive with the right parts. When you add a photo, our AI reader tries to pull the
+  brand, model, and serial right off the unit — you check its reading below and fix anything it got wrong.</p>
   <div class="callout"><p><strong>Where the rating plate usually is:</strong> inside the upper cabinet door or on a
   side panel of the furnace — it lists the brand, model, and serial number.</p>
   <p><strong>Safety first:</strong> switch the furnace power OFF at the wall switch before opening any panel, and
@@ -102,9 +103,13 @@
     <input type="file" id="photoInput" accept="image/*,.heic,.heif" multiple>
   </label>
   <div id="photoPreviews" class="photo-previews" aria-live="polite"></div>
-  <p style="color:var(--muted);font-size:14.5px">Our team reviews every photo you send. Your photos are used only
-  for your service request — never shared, never uploaded anywhere else. Photos are downsized in your browser;
-  when you send your summary by email, attach the same photos in your email app so the team can see them.</p>
+  <div id="aiReadings"></div>
+  <p style="color:var(--muted);font-size:14.5px">When you add a photo, a downsized copy is sent to an AI reader
+  that reads the equipment and its label — the reading is an estimate, shown below each photo for you to check.
+  Photos are processed to read the label and are <strong>not stored</strong> by this tool. The reading joins your
+  summary on this page only; your photos and summary reach the company only when you call or send the summary
+  yourself — and if you send it by email, attach the same photos in your email app so the team can see them too.
+  Our team also reviews every photo you send.</p>
 
   <h2 style="margin-top:38px">Step 3: What is the furnace doing?</h2>
   <div id="wizard">
@@ -419,7 +424,17 @@ function showResult(key){
   $("summaryPanel").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
-/* ---------- Photos ---------- */
+/* ---------- Photos + AI reading ---------- */
+var AI_FIELDS = [
+  ["brand", "Brand / manufacturer", "text", null],
+  ["model", "Model number", "text", null],
+  ["serial", "Serial number", "text", null],
+  ["fuel", "Fuel type", "select", ["", "Natural gas", "Propane", "Oil", "Electric"]],
+  ["configuration", "Configuration", "select", ["", "Upflow", "Downflow", "Horizontal"]],
+  ["venting", "Venting", "select", ["", "Metal flue", "PVC condensing"]],
+  ["age_cues", "Age cues", "text", null],
+  ["filter", "Filter location / size", "text", null]
+];
 var photoInput = $("photoInput");
 photoInput.addEventListener("change", function(){
   Array.prototype.forEach.call(photoInput.files, function(file){
@@ -432,8 +447,10 @@ photoInput.addEventListener("change", function(){
       c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       var data = c.toDataURL("image/jpeg", 0.82);
-      state.photos.push({name: file.name, data: data});
+      var photo = {name: file.name, data: data, aiStatus: "idle", ai: null};
+      state.photos.push(photo);
       renderPhotos(); URL.revokeObjectURL(url);
+      identifyPhoto(photo);
     };
     img.onerror = function(){ notePhoto(file.name + ": this format (often HEIC) cannot be previewed in this browser — you can still attach the original photo to your email when you send the summary."); };
     img.src = url;
@@ -448,10 +465,110 @@ function renderPhotos(){
   var box = $("photoPreviews"); box.innerHTML = "";
   state.photos.forEach(function(p, i){
     var f = document.createElement("figure"); f.className = "photo-thumb";
-    f.innerHTML = '<img src="' + p.data + '" alt="Your furnace photo ' + (i+1) + ' — preview"><figcaption>Photo ' + (i+1) + ': ' + p.name.replace(/</g,"") + ' — our team reviews every photo</figcaption>';
+    var im = document.createElement("img");
+    im.src = p.data; im.alt = "Your furnace photo " + (i+1) + " — preview";
+    var cap = document.createElement("figcaption");
+    var status = " — our team reviews every photo";
+    if (p.aiStatus === "pending") status = " — reading your photo…";
+    else if (p.aiStatus === "done") status = " — AI reading below, please check it";
+    cap.textContent = "Photo " + (i+1) + ": " + p.name + status;
+    f.appendChild(im); f.appendChild(cap);
     box.appendChild(f);
   });
+  renderAiReadings();
   if (state.result) buildSummary();
+}
+function identifyPhoto(p){
+  p.aiStatus = "pending"; renderPhotos();
+  var opts = { method: "POST", headers: {"Content-Type": "application/json"},
+               body: JSON.stringify({image: p.data}) };
+  var ctrl = null, timer = null;
+  if ("AbortController" in window) {
+    ctrl = new AbortController(); opts.signal = ctrl.signal;
+    timer = setTimeout(function(){ ctrl.abort(); }, 60000);
+  }
+  fetch("/api/identify", opts).then(function(r){ return r.json(); }).then(function(res){
+    if (timer) clearTimeout(timer);
+    if (res && res.ok && res.reading) {
+      p.ai = res.reading; p.aiStatus = "done";
+      prefillIntake(p.ai);
+    } else { p.aiStatus = "failed"; }
+    renderPhotos();
+  }).catch(function(){
+    if (timer) clearTimeout(timer);
+    p.aiStatus = "failed"; renderPhotos();
+  });
+}
+function prefillIntake(ai){
+  // Fill Step 1 fields from the AI reading only where the customer left them blank.
+  var brandSel = $("i-brand");
+  if (ai.brand && brandSel && !brandSel.value) {
+    var want = String(ai.brand).toLowerCase();
+    for (var i = 0; i < brandSel.options.length; i++) {
+      if (brandSel.options[i].text.toLowerCase() === want) { brandSel.value = brandSel.options[i].value; break; }
+    }
+  }
+  var modelEl = $("i-model");
+  if (modelEl && !modelEl.value && (ai.model || ai.serial)) {
+    var parts = [];
+    if (ai.model) parts.push("Model " + ai.model);
+    if (ai.serial) parts.push("Serial " + ai.serial);
+    modelEl.value = parts.join(", ");
+  }
+  var fuelSel = $("i-fuel");
+  if (ai.fuel && fuelSel && !fuelSel.value) fuelSel.value = ai.fuel;
+}
+function renderAiReadings(){
+  var wrap = $("aiReadings"); if (!wrap) return;
+  wrap.innerHTML = "";
+  state.photos.forEach(function(p, i){
+    if (p.aiStatus !== "done" || !p.ai) return;
+    var card = document.createElement("div"); card.className = "ai-card";
+    var h = document.createElement("h3");
+    h.textContent = "Photo " + (i+1) + " — AI reading (please check)";
+    card.appendChild(h);
+    var note = document.createElement("p"); note.className = "ai-note";
+    note.textContent = "An AI read this photo to pull the equipment details. It is an estimate — check each field and fix anything that does not match your furnace. What you leave here goes into your summary.";
+    card.appendChild(note);
+    if (p.ai.summary) {
+      var s = document.createElement("p"); s.className = "ai-summary";
+      s.textContent = p.ai.summary;
+      card.appendChild(s);
+    }
+    var grid = document.createElement("div"); grid.className = "ai-grid";
+    AI_FIELDS.forEach(function(fd){
+      var key = fd[0];
+      var lab = document.createElement("label");
+      lab.appendChild(document.createTextNode(fd[1]));
+      var input;
+      if (fd[2] === "select") {
+        input = document.createElement("select");
+        fd[3].forEach(function(opt){
+          var o = document.createElement("option");
+          o.value = opt; o.textContent = opt || "Not sure";
+          input.appendChild(o);
+        });
+      } else {
+        input = document.createElement("input");
+        input.type = "text";
+      }
+      input.value = p.ai[key] || "";
+      input.addEventListener("change", function(){
+        p.ai[key] = input.value.trim() || null;
+        if (state.result) buildSummary();
+      });
+      lab.appendChild(input);
+      var conf = p.ai.confidence && p.ai.confidence[key];
+      if (conf === "low") {
+        var cs = document.createElement("span"); cs.className = "ai-conf";
+        cs.textContent = "The AI was unsure about this one — please double-check.";
+        lab.appendChild(cs);
+      }
+      grid.appendChild(lab);
+    });
+    card.appendChild(grid);
+    wrap.appendChild(card);
+  });
 }
 
 /* ---------- Summary ---------- */
@@ -476,6 +593,23 @@ function buildSummary(){
   }
   lines.push("");
   lines.push("Photos: " + (state.photos.length ? state.photos.length + " photo(s) taken in the tool — customer will attach them to the email; please review" : "none"));
+  var aiLines = [];
+  state.photos.forEach(function(p, i){
+    if (p.aiStatus === "done" && p.ai) {
+      var parts = [];
+      AI_FIELDS.forEach(function(fd){
+        var v = p.ai[fd[0]];
+        if (v) parts.push(fd[1] + ": " + v);
+      });
+      if (parts.length) aiLines.push("Photo " + (i+1) + " — " + parts.join("; "));
+      if (p.ai.summary) aiLines.push("Photo " + (i+1) + " — What the AI saw: " + p.ai.summary);
+    }
+  });
+  if (aiLines.length) {
+    lines.push("");
+    lines.push("AI photo reading (estimate read from the customer's photos by AI — the customer could check and edit it in the tool before sending):");
+    aiLines.forEach(function(l){ lines.push(l); });
+  }
   lines.push("");
   lines.push("Note: Rochester Heating Repair is a referral service; this summary was compiled by the customer in the online troubleshooter.");
   $("summaryText").textContent = lines.join("\n");

@@ -128,7 +128,9 @@ metadata = {
     # The versions endpoint does NOT auto-create the ASSETS binding from the
     # assets key — without this explicit binding, env.ASSETS is undefined and
     # the worker throws (error 1101) on any path the assets layer misses.
-    "bindings": [{"name": "ASSETS", "type": "assets"}],
+    # The AI binding powers POST /api/identify (troubleshooter photo reading).
+    "bindings": [{"name": "ASSETS", "type": "assets"},
+                 {"name": "AI", "type": "ai"}],
     "assets": {"jwt": jwt, "config": {"html_handling": "auto-trailing-slash",
                                       "not_found_handling": "404-page"}},
 }
