@@ -206,8 +206,8 @@ form.lead button:hover{background:var(--accent2)}
 .map-frame iframe{width:100%;height:340px;border:0;display:block}
 .map-frame figcaption{color:var(--muted);font-size:14px;padding:10px 14px}
 .brand-chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.brand-chips span{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px}
-.alt .brand-chips span{background:var(--bg)}
+.brand-chips span,.brand-chips a{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;color:inherit;text-decoration:none}
+.alt .brand-chips span,.alt .brand-chips a{background:var(--bg)}
 .faq-cat{margin-top:34px}
 table.spec{border-collapse:collapse;width:100%;margin:18px 0;font-size:15.5px}
 table.spec th,table.spec td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
