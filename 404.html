@@ -8,6 +8,19 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon-v2.ico" sizes="any">
 <link rel="stylesheet" href="/assets/site.css">
+<!-- Google Analytics 4 (G-4YYYN6MC59) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4YYYN6MC59"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-4YYYN6MC59');
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  var a = t && t.closest ? t.closest('a[href^="tel:"]') : null;
+  if (a) { gtag('event', 'generate_lead', { method: 'phone_click' }); }
+});
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
