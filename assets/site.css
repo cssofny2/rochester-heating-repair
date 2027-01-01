@@ -377,3 +377,15 @@ table.spec td{color:#d7dae0}
 
 /* Lane 1 SEO: brand hub card headings are h2 for outline order; keep card size */
 .card h2{font-size:20px;margin:0 0 8px;letter-spacing:0}
+
+/* ===== fb-visible: header Facebook logo link + homepage follow button (Jan 1, 2027) ===== */
+.header-fb{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0}
+.header-fb img{width:30px;height:30px;display:block;border-radius:50%}
+.header-fb:hover{opacity:.85}
+.fb-follow{padding:28px 24px 4px;text-align:center}
+.fb-follow-btn{display:inline-flex;align-items:center;gap:10px;background:var(--panel2);
+  border:1px solid var(--line);color:var(--text);font-weight:700;font-size:16px;
+  text-decoration:none;padding:11px 20px;border-radius:10px}
+.fb-follow-btn img{width:26px;height:26px;display:block}
+.fb-follow-btn:hover{border-color:var(--accent);color:var(--accent2)}
+/* ===== end fb-visible ===== */
