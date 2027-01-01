@@ -17,19 +17,22 @@
       "slug": "repair-or-replace-furnace",
       "title": "Repair or replace? How Rochester homeowners decide on a furnace",
       "url": "https://rochesterheatingrepair.com/resources/repair-or-replace-furnace/"
+    },
+    {
+      "date": "2027-01-01",
+      "slug": "furnace-blowing-cold-air",
+      "title": "Furnace Blowing Cold Air or Running Non-Stop?",
+      "url": "https://rochesterheatingrepair.com/resources/furnace-blowing-cold-air/",
+      "note": "Already live before this run (published outside the queue in a Dec 31/Jan 1 batch, discovered 2027-01-01); queue reconciled, existing post left unchanged."
+    },
+    {
+      "date": "2027-01-01",
+      "slug": "carbon-monoxide-furnace-safety",
+      "title": "Carbon monoxide and your furnace: what every Rochester home needs in place",
+      "url": "https://rochesterheatingrepair.com/resources/carbon-monoxide-furnace-safety/"
     }
   ],
   "queue": [
-    {
-      "slug": "furnace-blowing-cold-air",
-      "title": "Why is my furnace blowing cold air? The checks that find it",
-      "angle": "Primary keyword: why is my furnace blowing cold air. The #1 symptom question. Walk the causes in homeowner-checkable order: thermostat fan set to ON, clogged filter, pilot/ignition failure, overheating limit switch, duct problems. Which causes are settings vs. which need a technician. Link to /furnace-repair/ and the no-heat checklist."
-    },
-    {
-      "angle": "SAFETY post. CO alarm placement and testing, symptoms, the leave-and-call-911 rule, why a cracked heat exchanger matters, annual tune-up as prevention. Link to /no-heat-emergency/ and /maintenance/.",
-      "slug": "carbon-monoxide-furnace-safety",
-      "title": "Carbon monoxide and your furnace: what every Rochester home needs in place"
-    },
     {
       "angle": "Furnace starts then stops after a few minutes: oversized unit, clogged filter, overheating/limit switch, thermostat placement, flame sensor. Which causes a homeowner can check vs. which need a technician. Link to /furnace-repair/.",
       "slug": "furnace-short-cycling",
